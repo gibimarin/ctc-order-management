@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import type { Order, OrderStatus, ProductType } from '@/types';
 import { useAppStore } from '@/store/useAppStore';
-import { PAGE_SIZE } from '@/constants';
 
 export const TEST_USERS = new Set(['Fathima Noushad', 'Ravi Varma', 'Maya Nair']);
 

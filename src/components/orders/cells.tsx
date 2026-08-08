@@ -3,7 +3,6 @@
 import {
   CopyOutlined,
   DeleteOutlined,
-  DownOutlined,
   EditOutlined,
   EyeOutlined,
   FilePdfOutlined,
@@ -11,12 +10,11 @@ import {
   MoreOutlined,
   PaperClipOutlined,
   ShareAltOutlined,
-  UploadOutlined,
 } from '@ant-design/icons';
 import { App, Dropdown, Popconfirm, Tooltip } from 'antd';
 import type { Order } from '@/types';
 import { useAppStore } from '@/store/useAppStore';
-import { formatCurrency, formatDateShort, formatDateTime } from '@/lib/utils';
+import { formatCurrency, formatDateShort } from '@/lib/utils';
 import { TagChip } from '@/components/tags/TagChip';
 import { TagSelector } from '@/components/tags/TagSelector';
 import { EcopyUpload } from './EcopyUpload';
@@ -78,11 +76,9 @@ export function OrderDateCell({ order }: { order: Order }) {
 }
 
 export function OrderActionsCell({
-  order,
   onView,
   onESign,
 }: {
-  order: Order;
   onView: () => void;
   onESign: () => void;
 }) {
@@ -234,7 +230,6 @@ export function TagsCell({ order }: { order: Order }) {
       </div>
       <div className={styles.tagActions}>
         <TagSelector
-          orderId={order.id}
           selected={order.tags}
           onToggle={(tag) =>
             order.tags.includes(tag) ? removeOrderTag(order.id, tag) : addOrderTag(order.id, tag)

@@ -1,4 +1,4 @@
-import type { Address, CaseDetails, Order, OrderStatus, Product, ProductType, TagOption } from '@/types';
+import type { Address, Order, OrderStatus, Product, ProductType, TagOption } from '@/types';
 import { CLERKS } from './clerks';
 import { AVAILABLE_TAGS } from './tags';
 
@@ -147,10 +147,6 @@ function mulberry32(seed: number) {
   };
 }
 
-function pick<T>(rand: () => number, arr: T[]): T {
-  return arr[Math.floor(rand() * arr.length)];
-}
-
 function addDays(base: Date, days: number): Date {
   const d = new Date(base);
   d.setDate(d.getDate() + days);
@@ -170,28 +166,6 @@ function buildDetails(
 ): Order['details'] {
   const baseDate = new Date(order.orderDate);
   const user = order.user;
-  const productTypeLabel =
-    order.products[0]?.type === 'judgement'
-      ? 'Certified True Copy - Judgment'
-      : order.products[0]?.type === 'interim order'
-        ? 'Certified True Copy - Interim Order'
-        : 'Certified True Copy - Other Document';
-
-  const caseDetails: CaseDetails = {
-    caseNumber: user.caseNumber,
-    legalName: user.name,
-    name: user.name,
-    email: `${user.name.toLowerCase().replace(/\s+/g, '')}@gmail.com`,
-    phone: user.phone.replace(/\s/g, ''),
-    deliveryFeedback: '-',
-    issue: 'N/A',
-    caseName: `${user.name} & Other vs State Of Kerala & Others`,
-    cnrNumber: 'KLHC010922112023',
-    courtEstablishment: order.court.complex,
-    documentType: productTypeLabel,
-    orderNumber: `${order.id}/2026`,
-    orderDate: `${baseDate.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}`,
-  };
 
   return {
     summary: {

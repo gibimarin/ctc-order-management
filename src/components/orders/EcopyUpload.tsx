@@ -32,7 +32,12 @@ export function EcopyUpload({ onSuccess, onError }: EcopyUploadProps) {
   return (
     <Upload
       customRequest={({ file, onSuccess: ok, onError: fail }) => {
-        fakeUpload(file as File).then(() => ok?.({})).catch(() => fail?.(new Error('Upload failed')));
+        fakeUpload(file as File)
+          .then(() => ok?.({}))
+          .catch(() => {
+            fail?.(new Error('Upload failed'));
+            onError();
+          });
       }}
       showUploadList={false}
       accept=".pdf,.png,.jpg,.jpeg"

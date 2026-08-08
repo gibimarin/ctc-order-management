@@ -12,7 +12,7 @@ interface TablePaginationProps {
   pageSize: number;
 }
 
-function renderItem(page: number, type: 'page' | 'prev' | 'next' | 'jump-prev' | 'jump-next', element: React.ReactNode) {
+function renderItem(page: number, type: 'page' | 'prev' | 'next' | 'jump-prev' | 'jump-next') {
   if (type === 'prev') {
     return (
       <button type="button" className={styles.prevNext}>

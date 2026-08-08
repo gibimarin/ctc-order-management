@@ -4,14 +4,12 @@ import styles from './States.module.css';
 interface EmptyStateProps {
   title?: string;
   description?: string;
-  icon?: React.ReactNode;
   action?: React.ReactNode;
 }
 
 export function EmptyState({
   title = 'No data found',
   description = 'Nothing to display here yet.',
-  icon,
   action,
 }: EmptyStateProps) {
   return (

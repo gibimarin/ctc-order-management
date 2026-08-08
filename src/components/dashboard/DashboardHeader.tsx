@@ -8,7 +8,7 @@ import {
   SearchOutlined,
 } from '@ant-design/icons';
 import { useState } from 'react';
-import { APP_SUBTITLE, APP_TITLE, PRODUCT_OPTIONS } from '@/constants';
+import { APP_SUBTITLE, APP_TITLE } from '@/constants';
 import { useAppStore } from '@/store/useAppStore';
 import { FilterUsersDrawer } from '@/components/filters/FilterUsersDrawer';
 import styles from './DashboardHeader.module.css';

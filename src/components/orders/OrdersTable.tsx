@@ -31,9 +31,8 @@ import { ErrorState } from '@/components/common/ErrorState';
 import styles from './OrdersTable.module.css';
 
 export function OrdersTable() {
-  const { paged, total, totalPages, safePage } = useOrders();
+  const { paged, total, safePage } = useOrders();
   const pageSize = useAppStore((s) => s.pageSize);
-  const setPage = useAppStore((s) => s.setPage);
   const search = useAppStore((s) => s.search);
   const district = useAppStore((s) => s.district);
   const courtEstablishment = useAppStore((s) => s.courtEstablishment);
@@ -64,12 +63,17 @@ export function OrdersTable() {
     [search, district, courtEstablishment, product, testUsers, tagFilter],
   );
 
-  useEffect(() => {
-    if (bootLoading) return;
+  const [prevSignature, setPrevSignature] = useState(filterSignature);
+  if (!bootLoading && prevSignature !== filterSignature) {
+    setPrevSignature(filterSignature);
     setFiltering(true);
+  }
+
+  useEffect(() => {
+    if (!filtering) return;
     const timer = setTimeout(() => setFiltering(false), 260);
     return () => clearTimeout(timer);
-  }, [filterSignature, bootLoading]);
+  }, [filtering]);
 
   const handleCopyAddress = useCallback(
     async (order: Order) => {
@@ -127,7 +131,7 @@ export function OrdersTable() {
     {
       title: 'Order Details / E-sign',
       width: 104,
-      render: (_, order) => <OrderActionsCell order={order} onView={() => viewOrder(order)} onESign={() => eSignOrder(order)} />,
+      render: (_, order) => <OrderActionsCell onView={() => viewOrder(order)} onESign={() => eSignOrder(order)} />,
     },
     {
       title: 'Tags / Note',

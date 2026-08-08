@@ -9,13 +9,12 @@ import { TagChip } from './TagChip';
 import styles from './TagSelector.module.css';
 
 interface TagSelectContentProps {
-  orderId: number;
   selected: string[];
   onToggle: (tagName: string) => void;
   onClose: () => void;
 }
 
-function TagSelectContent({ orderId, selected, onToggle, onClose }: TagSelectContentProps) {
+function TagSelectContent({ selected, onToggle, onClose }: TagSelectContentProps) {
   const tags = useAppStore((s) => s.tags);
   const [createOpen, setCreateOpen] = useState(false);
 
@@ -53,12 +52,11 @@ function TagSelectContent({ orderId, selected, onToggle, onClose }: TagSelectCon
 }
 
 interface TagSelectorProps {
-  orderId: number;
   selected: string[];
   onToggle: (tagName: string) => void;
 }
 
-export function TagSelector({ orderId, selected, onToggle }: TagSelectorProps) {
+export function TagSelector({ selected, onToggle }: TagSelectorProps) {
   const [open, setOpen] = useState(false);
   const { message } = App.useApp();
 
@@ -74,7 +72,7 @@ export function TagSelector({ orderId, selected, onToggle }: TagSelectorProps) {
       onOpenChange={setOpen}
       trigger="click"
       placement="bottomLeft"
-      content={<TagSelectContent orderId={orderId} selected={selected} onToggle={toggle} onClose={() => setOpen(false)} />}
+      content={<TagSelectContent selected={selected} onToggle={toggle} onClose={() => setOpen(false)} />}
       overlayClassName={styles.popoverWrap}
     >
       <button type="button" className={styles.chooseButton} aria-label="Choose tags">

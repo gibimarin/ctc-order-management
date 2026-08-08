@@ -19,6 +19,13 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+
+## 🎥 Demo
+
+[![Watch Demo](https://img.youtube.com/vi/sC_jLwy0uHE/0.jpg)](https://youtu.be/sC_jLwy0uHE)
+
+The video demonstrates the main features, interactions, and responsive UI of the Certified True Copy Order Management application.
+
 ## Scripts
 
 | Command            | Description                              |

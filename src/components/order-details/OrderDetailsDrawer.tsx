@@ -47,7 +47,7 @@ export function OrderDetailsDrawer({ order, open, onClose }: OrderDetailsDrawerP
       open={open}
       onClose={onClose}
       placement="right"
-      width={560}
+      size={560}
       title={null}
       closable={false}
       className={styles.drawer}

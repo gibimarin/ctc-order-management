@@ -1,6 +1,6 @@
 'use client';
 
-import { Avatar, List } from 'antd';
+import { Avatar } from 'antd';
 import { UserOutlined } from '@ant-design/icons';
 import { ELIGIBLE_USERS } from '@/data/filters';
 import { EmptyState } from '@/components/common/EmptyState';
@@ -18,19 +18,18 @@ export function EligibleUsersPanel() {
         <EmptyState title="No eligible users" description="Eligible users will appear here once verified." />
       ) : (
         <div className={styles.userList}>
-          <List
-            dataSource={ELIGIBLE_USERS}
-            renderItem={(user) => (
-              <List.Item className={styles.userItem}>
-                <List.Item.Meta
-                  avatar={<Avatar icon={<UserOutlined />} className={styles.userAvatar} />}
-                  title={<span className={styles.userName}>{user.name}</span>}
-                  description={<span className={styles.userMeta}>{user.phone}</span>}
-                />
-                <span className={styles.userRole}>{user.role}</span>
-              </List.Item>
-            )}
-          />
+          {ELIGIBLE_USERS.map((user) => (
+            <div key={user.id} className={styles.userItem}>
+              <div className={styles.userMetaBlock}>
+                <Avatar icon={<UserOutlined />} className={styles.userAvatar} />
+                <div className={styles.userText}>
+                  <span className={styles.userName}>{user.name}</span>
+                  <span className={styles.userMeta}>{user.phone}</span>
+                </div>
+              </div>
+              <span className={styles.userRole}>{user.role}</span>
+            </div>
+          ))}
         </div>
       )}
     </div>

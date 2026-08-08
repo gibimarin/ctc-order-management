@@ -19,7 +19,7 @@ export function FilterUsersDrawer({ open, onClose }: FilterUsersDrawerProps) {
       open={open}
       onClose={onClose}
       placement="right"
-      width={420}
+      size={420}
       title={null}
       closable={false}
       destroyOnHidden

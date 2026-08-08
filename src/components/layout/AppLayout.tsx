@@ -21,7 +21,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         placement="left"
         open={mobileOpen}
         onClose={() => setMobileOpen(false)}
-        width={252}
+        size={252}
         closable={false}
         styles={{ body: { padding: 0 } }}
         title={null}

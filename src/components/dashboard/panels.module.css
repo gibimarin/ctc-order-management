@@ -182,7 +182,29 @@
 }
 
 .userItem {
-  padding: 14px 0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.userItem:last-child {
+  border-bottom: none;
+}
+
+.userMetaBlock {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.userText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
 .userAvatar {

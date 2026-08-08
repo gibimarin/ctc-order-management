@@ -140,7 +140,6 @@
 }
 
 .addButton:disabled {
-  background: #c3cce8;
+  background: var(--color-border);
   cursor: not-allowed;
-  color: #fff;
 }

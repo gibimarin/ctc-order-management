@@ -89,7 +89,7 @@
   gap: 2px;
   padding: 18px 20px;
   border-radius: 14px;
-  background: linear-gradient(135deg, #eef2ff 0%, #f7f8fc 100%);
+  background: linear-gradient(135deg, var(--color-bg-subtle) 0%, var(--color-bg-card) 100%);
   border: 1px solid var(--color-border-light);
   font-style: normal;
   color: var(--color-text-primary);

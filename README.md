@@ -56,4 +56,4 @@ src/
 
 ## Design Reference
 
-The `screenshots/` folder contains static captures of the target design used as a visual reference while building the UI. The implementation is functional and interactive; minor deviations are intentional where the reference was static.
+The UI was built against static design captures used as a visual reference while implementing the dashboard. The implementation is fully functional and interactive.

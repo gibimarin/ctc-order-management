@@ -1,0 +1,122 @@
+.wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+}
+
+.pagination :global(.ant-pagination) {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pagination :global(.ant-pagination-prev),
+.pagination :global(.ant-pagination-next) {
+  margin: 0 4px;
+}
+
+.pagination :global(.ant-pagination-item) {
+  border-radius: 9px;
+  min-width: 34px;
+  height: 34px;
+  line-height: 32px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-card);
+}
+
+.pagination :global(.ant-pagination-item a) {
+  color: var(--color-text-primary);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.pagination :global(.ant-pagination-item-active) {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.pagination :global(.ant-pagination-item-active a) {
+  color: #fff;
+}
+
+.pagination :global(.ant-pagination-item-ellipsis) {
+  color: var(--color-text-muted) !important;
+}
+
+.prevNext {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  background: var(--color-bg-card);
+  color: var(--color-text-primary);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.prevNext:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.prevNext:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.jump {
+  color: var(--color-text-muted);
+  padding: 0 6px;
+  font-size: 13px;
+}
+
+.pageNumber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.goto {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gotoLabel {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.gotoInput {
+  width: 64px;
+  height: 34px;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  background: var(--color-bg-card);
+  color: var(--color-text-primary);
+  font-size: 13px;
+  text-align: center;
+  padding: 0 6px;
+}
+
+.gotoInput:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(46, 91, 255, 0.12);
+}
+
+@media (max-width: 720px) {
+  .wrap {
+    padding: 14px 16px;
+  }
+}

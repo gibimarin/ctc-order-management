@@ -1,0 +1,120 @@
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 6px 24px 20px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sectionTitle {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--color-text-muted);
+}
+
+.ecopyStatus {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ecopyDone {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-success);
+}
+
+.ecopyMeta {
+  font-size: 11.5px;
+  color: var(--color-text-muted);
+}
+
+.clerkLine {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.clerkChip {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.assignButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.assignButton:hover {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.snapshot {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.snapshotRow {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.snapshotLabel {
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+.snapshotValue {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.quickActions {
+  display: flex;
+  gap: 8px;
+}
+
+.quickButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-bg-card);
+  color: var(--color-text-primary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.quickButton:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}

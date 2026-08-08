@@ -1,0 +1,302 @@
+/* USER INFO */
+.userInfo {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 210px;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #3b6cff, #2451e6);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.userText {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.userName {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.userPhone {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.userCase {
+  font-size: 11.5px;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.copyAddressButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-primary);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.copyAddressButton:hover {
+  text-decoration: underline;
+}
+
+.copyAddressButton:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* COURT */
+.courtCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 150px;
+}
+
+.courtComplex {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.courtDetail {
+  font-size: 11.5px;
+  color: var(--color-text-muted);
+}
+
+/* PRODUCTS */
+.productsCell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 170px;
+}
+
+.productRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.productName {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  min-width: 0;
+}
+
+.productPrice {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+/* ORDER DATE */
+.dateCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 130px;
+}
+
+.dateMain {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.dateTime {
+  font-size: 11.5px;
+  color: var(--color-text-secondary);
+}
+
+.dateElapsed {
+  font-size: 11px;
+  color: var(--color-warning);
+  background: rgba(234, 179, 8, 0.12);
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  align-self: flex-start;
+  margin-top: 2px;
+  font-weight: 500;
+}
+
+/* ORDER ACTIONS */
+.actionsCell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 84px;
+}
+
+.iconAction {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-bg-card);
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.iconAction:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+.actionLabels {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.actionLabel {
+  font-size: 10px;
+  color: var(--color-text-muted);
+  line-height: 1;
+  text-align: left;
+}
+
+/* CLERK */
+.clerkCell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 150px;
+}
+
+.clerkAvatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--color-bg-subtle);
+  color: var(--color-primary);
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid var(--color-border-light);
+}
+
+.clerkName {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.moreButton,
+.deleteButton {
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.moreButton:hover {
+  background: var(--color-bg-subtle);
+  color: var(--color-text-primary);
+}
+
+.deleteButton:hover {
+  background: rgba(229, 72, 77, 0.12);
+  color: var(--color-danger);
+}
+
+.unassigned {
+  color: var(--color-text-muted);
+}
+
+/* E-COPY */
+.ecopyCell {
+  min-width: 110px;
+}
+
+/* TAGS */
+.tagsCell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 180px;
+}
+
+.tagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+.noteChip {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-subtle);
+  color: var(--color-text-muted);
+  font-size: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.noTags {
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.tagActions {
+  display: flex;
+}
+
+/* SERIAL */
+.serial {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}

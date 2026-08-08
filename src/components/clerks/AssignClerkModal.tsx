@@ -106,10 +106,10 @@ function AssignClerkBody({
             placeholder="Select a clerk"
             value={selected && !visible.some((c) => c.id === selected) ? selected : undefined}
             onChange={(value) => setSelected(value ?? undefined)}
-            options={more.map((c) => ({ label: `${c.name} (${c.clerkId})`, value: c.id }))}
-            className={styles.moreSelect}
-            popupClassName={styles.selectPopup}
-          />
+                options={more.map((c) => ({ label: `${c.name} (${c.clerkId})`, value: c.id }))}
+                className={styles.moreSelect}
+                classNames={{ popup: { root: styles.selectPopup } }}
+              />
         </div>
       ) : null}
 

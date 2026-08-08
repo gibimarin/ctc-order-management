@@ -85,10 +85,10 @@ function FilterUsersForm({ onClose }: Pick<FilterUsersDrawerProps, 'onClose'>) {
             placeholder="Select district"
             value={localDistrict}
             onChange={setLocalDistrict}
-            options={DISTRICTS.map((d) => ({ label: d, value: d }))}
-            className={styles.select}
-            popupClassName={styles.selectPopup}
-          />
+              options={DISTRICTS.map((d) => ({ label: d, value: d }))}
+              className={styles.select}
+              classNames={{ popup: { root: styles.selectPopup } }}
+            />
         </div>
 
         <div className={styles.field}>
@@ -102,10 +102,10 @@ function FilterUsersForm({ onClose }: Pick<FilterUsersDrawerProps, 'onClose'>) {
             placeholder="Select court establishment"
             value={localCourt}
             onChange={setLocalCourt}
-            options={COURT_ESTABLISHMENTS.map((c) => ({ label: c, value: c }))}
-            className={styles.select}
-            popupClassName={styles.selectPopup}
-          />
+              options={COURT_ESTABLISHMENTS.map((c) => ({ label: c, value: c }))}
+              className={styles.select}
+              classNames={{ popup: { root: styles.selectPopup } }}
+            />
         </div>
 
         <div className={styles.field}>
@@ -117,10 +117,10 @@ function FilterUsersForm({ onClose }: Pick<FilterUsersDrawerProps, 'onClose'>) {
             placeholder="Select product"
             value={localProduct}
             onChange={setLocalProduct}
-            options={PRODUCT_OPTIONS.map((p) => ({ label: p.label, value: p.value }))}
-            className={styles.select}
-            popupClassName={styles.selectPopup}
-          />
+              options={PRODUCT_OPTIONS.map((p) => ({ label: p.label, value: p.value }))}
+              className={styles.select}
+              classNames={{ popup: { root: styles.selectPopup } }}
+            />
         </div>
 
         <label className={styles.testUsers}>

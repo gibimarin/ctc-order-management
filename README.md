@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CTC Dashboard
+
+A responsive admin dashboard for managing Certified True Copy (CTC) order requests, built with Next.js 16, Ant Design 6, and Zustand. All data is mocked client-side so the UI is fully interactive without a backend.
+
+## Tech Stack
+
+- **Next.js 16** (App Router, Turbopack) — React 19
+- **Ant Design 6** — components, light/dark themes via `ConfigProvider` + algorithm
+- **Zustand 5** — global state (orders, tags, clerks, filters, pagination, theme)
+- **TypeScript** — strict, typed domain models
+- **CSS Modules** — scoped styling with a shared design-token system (`globals.css` CSS variables)
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command            | Description                              |
+| ------------------ | ---------------------------------------- |
+| `npm run dev`      | Start the development server             |
+| `npm run build`    | Create an optimized production build     |
+| `npm start`        | Serve the production build               |
+| `npm run lint`     | Run ESLint                               |
+| `npx tsc --noEmit` | Type-check without emitting              |
 
-## Learn More
+## Features
 
-To learn more about Next.js, take a look at the following resources:
+- **Dashboard layout** — dark collapsible sidebar (drawer on mobile), header with search and type filter, status tab bar with live entity counts
+- **Orders table** — 10 columns with expandable rows, custom pagination with "Go to page", copy-address action, optimistic status updates
+- **Tags** — choose-tag popover, create-tag modal with color palette, quick tag filter, note indicators
+- **Order details** — drawer with summary timeline and tabs for case/customer, address, products, and Digio e-sign
+- **Clerks** — assign authorized personnel, add/edit/delete clerks, clerk management panel
+- **Filters** — Filter Users drawer (district, court establishment, product, test users)
+- **E-copy upload** — simulated upload per order
+- **Dark mode** — sidebar toggle, persisted to `localStorage`, respects system preference by default
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+├── app/            # App Router entry, layout, theme tokens, globals.css
+├── components/     # Feature components (layout, orders, tags, clerks, order-details, filters, dashboard panels)
+├── constants/      # App constants (products, page size, etc.)
+├── data/           # Mock data generators (orders, users, courts, clerks, tags)
+├── hooks/          # useOrders: filtering + pagination
+├── lib/            # Utilities (formatters, clipboard)
+├── store/          # Zustand stores (app state, theme)
+└── types/          # Domain types
+```
 
-## Deploy on Vercel
+## Design Reference
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The `screenshots/` folder contains static captures of the target design used as a visual reference while building the UI. The implementation is functional and interactive; minor deviations are intentional where the reference was static.

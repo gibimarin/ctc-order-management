@@ -1,0 +1,246 @@
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  background: linear-gradient(180deg, var(--color-sidebar-bg) 0%, var(--color-sidebar-bg-deep) 100%);
+  color: var(--color-sidebar-text);
+  display: flex;
+  flex-direction: column;
+  transition: width 0.2s ease;
+  overflow: hidden;
+  z-index: 20;
+}
+
+.sidebarCollapsed {
+  width: var(--sidebar-width-collapsed);
+}
+
+.sidebarScroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+
+.sidebarInner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: var(--sidebar-width);
+  padding: 18px 14px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 8px 20px;
+}
+
+.brandMark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #3b6cff, #2451e6);
+  color: #fff;
+  font-size: 17px;
+  box-shadow: 0 4px 12px rgba(46, 91, 255, 0.35);
+  flex-shrink: 0;
+}
+
+.brandName {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-sidebar-text-active);
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.brandTag {
+  font-size: 10px;
+  font-weight: 700;
+  color: #9fb4e8;
+  background: rgba(46, 91, 255, 0.25);
+  border: 1px solid rgba(46, 91, 255, 0.4);
+  padding: 1px 6px;
+  border-radius: 6px;
+  letter-spacing: 0.6px;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.navLabel {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: rgba(195, 205, 224, 0.55);
+  padding: 8px 10px 6px;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 9px 10px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--color-sidebar-text);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.navItem:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--color-sidebar-text-active);
+}
+
+.navItemActive {
+  background: linear-gradient(90deg, rgba(46, 91, 255, 0.32), rgba(46, 91, 255, 0.12));
+  color: var(--color-sidebar-text-active);
+  box-shadow: inset 3px 0 0 var(--color-primary);
+}
+
+.navItemActive:hover {
+  background: linear-gradient(90deg, rgba(46, 91, 255, 0.4), rgba(46, 91, 255, 0.16));
+}
+
+.navIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  font-size: 16px;
+  color: var(--color-sidebar-icon);
+  flex-shrink: 0;
+}
+
+.navItemActive .navIcon {
+  color: #fff;
+}
+
+.navLabelText {
+  flex: 1;
+  white-space: nowrap;
+}
+
+.navBadge {
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.12);
+  color: #dbe4ff;
+  border-radius: 999px;
+  padding: 1px 8px;
+  min-width: 22px;
+  text-align: center;
+}
+
+.sidebarFooter {
+  border-top: 1px solid var(--color-sidebar-border);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.footerButton {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  color: var(--color-sidebar-text) !important;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 10px;
+  justify-content: flex-start;
+}
+
+.footerButton:hover {
+  color: var(--color-sidebar-text-active) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+.footerButton :global(.anticon) {
+  font-size: 15px;
+}
+
+.footerButtonText {
+  white-space: nowrap;
+}
+
+.collapseButton {
+  position: absolute;
+  right: -10px;
+  top: 70px;
+  width: 22px;
+  height: 42px;
+  border: 1px solid var(--color-border);
+  border-radius: 0 8px 8px 0;
+  background: #fff;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-card);
+  z-index: 5;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.collapseButton:hover {
+  color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+.sidebarCollapsed .brandName,
+.sidebarCollapsed .brandTag,
+.sidebarCollapsed .navLabel,
+.sidebarCollapsed .navLabelText,
+.sidebarCollapsed .navBadge,
+.sidebarCollapsed .footerButtonText {
+  display: none;
+}
+
+.sidebarCollapsed .sidebarInner {
+  padding: 18px 12px;
+  min-width: var(--sidebar-width-collapsed);
+}
+
+.sidebarCollapsed .brand {
+  justify-content: center;
+  padding-bottom: 14px;
+}
+
+.sidebarCollapsed .navItem {
+  justify-content: center;
+  padding: 10px;
+}
+
+.sidebarCollapsed .footerButton {
+  justify-content: center;
+  padding: 8px;
+}
+
+.sidebarCollapsed .footerButtonText {
+  display: none;
+}
+
+.sidebarCollapsed .sidebarFooter {
+  align-items: center;
+}

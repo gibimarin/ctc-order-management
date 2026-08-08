@@ -22,8 +22,9 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 ## 🎥 Demo
 
-[![Watch Demo](https://img.youtube.com/vi/sC_jLwy0uHE/0.jpg)](https://youtu.be/sC_jLwy0uHE)
-
+<a href="https://youtu.be/sC_jLwy0uHE">
+  <img src="https://img.youtube.com/vi/sC_jLwy0uHE/hqdefault.jpg" alt="Watch Demo">
+</a>
 The video demonstrates the main features, interactions, and responsive UI of the Certified True Copy Order Management application.
 
 ## Scripts
